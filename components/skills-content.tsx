@@ -16,16 +16,19 @@ export default function SkillsContent() {
     },
     {
       category: "Backend",
-      skills: ["Node.js", "FastAPI", "Express.js", "RESTful APIs", "GraphQL"],
+      skills: ["Java", "Smithy", "Node.js", "FastAPI", "Express.js", "RESTful APIs", "GraphQL"],
     },
     {
       category: "Database",
-      skills: ["MySQL", "PostgreSQL", "DynamoDB", "MongoDB", "Redis"],
+      skills: ["Apache Druid", "MySQL", "PostgreSQL", "DynamoDB", "MongoDB", "Redis"],
     },
     {
       category: "Cloud & DevOps",
       skills: [
         "AWS",
+        "Druid Infrastructure",
+        "Pipelines",
+        "Deployments",
         "GitHub Actions",
         "Vertex AI",
         "Cloud Run",

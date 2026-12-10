@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useMemo, useState, useCallback } from "react"
+import { useRef, useMemo, useState, useCallback, useEffect } from "react"
 import { useTheme } from "next-themes"
 import dynamic from "next/dynamic"
 import type { Skill } from "@/lib/skills-data"
@@ -18,12 +18,30 @@ interface DependencyGraphViewProps {
 export default function DependencyGraphView({ skills }: DependencyGraphViewProps) {
   const { theme } = useTheme()
   const graphRef = useRef<any>()
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [graphSize, setGraphSize] = useState({ width: 320, height: 420 })
   const [selectedNode, setSelectedNode] = useState<string | null>(null)
   const [highlightNodes, setHighlightNodes] = useState<Set<string>>(new Set())
   const [highlightLinks, setHighlightLinks] = useState<Set<string>>(new Set())
 
   const graphData = useMemo(() => transformSkillsToGraphData(skills), [skills])
   const stats = useMemo(() => calculateGraphStats(graphData), [graphData])
+
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+    const update = () => {
+      const rect = el.getBoundingClientRect()
+      const width = Math.floor(rect.width)
+      const height = Math.floor(rect.height)
+      if (width < 10 || height < 10) return
+      setGraphSize(prev => (prev.width === width && prev.height === height ? prev : { width, height }))
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   const handleNodeClick = useCallback((node: any) => {
     setSelectedNode(node.id)
@@ -122,9 +140,11 @@ export default function DependencyGraphView({ skills }: DependencyGraphViewProps
           </div>
         )}
 
-        <div className="w-full h-[600px] border rounded-lg overflow-hidden bg-muted/10">
+        <div ref={containerRef} className="w-full h-[420px] sm:h-[520px] md:h-[600px] border rounded-lg overflow-hidden bg-muted/10">
           <ForceGraph2D
             ref={graphRef}
+            width={graphSize.width}
+            height={graphSize.height}
             graphData={graphData}
             nodeLabel="name"
             nodeCanvasObject={nodeCanvasObject}
@@ -142,7 +162,7 @@ export default function DependencyGraphView({ skills }: DependencyGraphViewProps
             cooldownTicks={100}
             onEngineStop={() => {
               if (graphRef.current) {
-                graphRef.current.zoomToFit(400)
+                graphRef.current.zoomToFit(400, 24)
               }
             }}
           />

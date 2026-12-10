@@ -11,7 +11,10 @@ export default function Experience() {
       period: "May 2026 - Present",
       relative: "Current",
       location: "On-site",
-      achievements: ["Working as a Software Engineer at Amazon."],
+      achievements: [
+        "Working as a Software Development Engineer at Amazon across a range of AWS services.",
+        "Building with Java and Smithy, and working on Apache Druid infrastructure, pipelines, and deployments.",
+      ],
     },
     {
       title: "Software Engineer",
