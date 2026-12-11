@@ -1,37 +1,50 @@
-import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
+const LIMIT = 20;
+const WINDOW_MS = 60_000;
 
-let ratelimitInstance: Ratelimit | null = null;
+type Bucket = {
+  tokens: number;
+  updatedAt: number;
+};
 
-function getRatelimit(): Ratelimit {
-  if (!ratelimitInstance) {
-    const redis = new Redis({
-      url: process.env.UPSTASH_REDIS_REST_URL || "",
-      token: process.env.UPSTASH_REDIS_REST_TOKEN || "",
-    });
+const buckets = new Map<string, Bucket>();
 
-    ratelimitInstance = new Ratelimit({
-      redis,
-      limiter: Ratelimit.tokenBucket(20, "1 m", 20),
-      analytics: true,
-    });
+function prune(now: number) {
+  if (buckets.size < 5000) return;
+  for (const [key, bucket] of buckets) {
+    if (now - bucket.updatedAt > WINDOW_MS * 2) buckets.delete(key);
   }
-  return ratelimitInstance;
 }
 
 export const ratelimit = {
   limit: async (identifier: string) => {
-    try {
-      return await getRatelimit().limit(identifier);
-    } catch (error) {
-      console.error("Rate limit check failed; allowing request", error);
-      return {
-        success: true,
-        limit: 20,
-        remaining: 20,
-        reset: Date.now(),
-        pending: Promise.resolve(),
-      };
-    }
+    const now = Date.now();
+    prune(now);
+
+    const bucket = buckets.get(identifier) ?? {
+      tokens: LIMIT,
+      updatedAt: now,
+    };
+    const elapsed = Math.max(0, now - bucket.updatedAt);
+    bucket.tokens = Math.min(
+      LIMIT,
+      bucket.tokens + (elapsed / WINDOW_MS) * LIMIT
+    );
+    bucket.updatedAt = now;
+
+    const success = bucket.tokens >= 1;
+    if (success) bucket.tokens -= 1;
+    buckets.set(identifier, bucket);
+
+    const msUntilToken = success
+      ? 0
+      : Math.ceil(((1 - bucket.tokens) * WINDOW_MS) / LIMIT);
+
+    return {
+      success,
+      limit: LIMIT,
+      remaining: Math.max(0, Math.floor(bucket.tokens)),
+      reset: now + msUntilToken,
+      pending: Promise.resolve(),
+    };
   },
 };
