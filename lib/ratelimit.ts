@@ -20,5 +20,18 @@ function getRatelimit(): Ratelimit {
 }
 
 export const ratelimit = {
-  limit: (identifier: string) => getRatelimit().limit(identifier),
+  limit: async (identifier: string) => {
+    try {
+      return await getRatelimit().limit(identifier);
+    } catch (error) {
+      console.error("Rate limit check failed; allowing request", error);
+      return {
+        success: true,
+        limit: 20,
+        remaining: 20,
+        reset: Date.now(),
+        pending: Promise.resolve(),
+      };
+    }
+  },
 };
