@@ -19,7 +19,7 @@ export const projectsData: ProjectData[] = [
   {
     id: "mycptrainer",
     title: "MyCpTrainer",
-    description: "Founder of MyCPTrainer — an intelligent platform empowering programmers to level up in competitive programming with data-driven insights and tailored practice.",
+    description: "Founded MyCPTrainer, a competitive programming trainer with about 60k users, 20k+ active users, 60k+ monthly visits, and reach across 100+ countries. It builds personalized Codeforces sheets, comparisons, editorials, and an ICPC online judge.",
     tags: ["Typescript", "NextJS", "Sentry", "PostgreSQL", "RabbitMQ", "Redis", "Docker"],
     skillIds: ["typescript", "next-js", "sentry", "postgresql", "rabbitmq", "redis", "docker", "react-js", "tailwind-css", "node-js", "restful-apis", "ci-cd"],
     codeLink: null,

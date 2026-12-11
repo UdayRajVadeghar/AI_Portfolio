@@ -9,7 +9,7 @@ export default function Projects() {
     {
       title: "MyCpTrainer",
       description:
-        "Founder of MyCPTrainer — an intelligent platform empowering programmers to level up in competitive programming with data-driven insights and tailored practice.",
+        "Founded MyCPTrainer, a competitive programming trainer with about 60k users, 20k+ active users, 60k+ monthly visits, and reach across 100+ countries. It builds personalized Codeforces sheets, comparisons, editorials, and an ICPC online judge.",
       tags: ["Typescript", "NextJS", "Sentry", "PostgreSQL", "RabbitMQ"],
       codeLink: null,
       liveLink: "https://mycptrainer.com",
