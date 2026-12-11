@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { ArrowUpCircle, Download, Github, Linkedin, Mail } from "lucide-react"
+import { ArrowUpCircle, Github, Linkedin, Mail } from "lucide-react"
 import Link from "next/link"
 
 export default function Hero() {
@@ -28,16 +28,6 @@ export default function Hero() {
           <div className="flex flex-col sm:flex-row gap-4 mt-6">
             <Button asChild size="lg" className="rounded-full">
               <Link href="#contact">Get In Touch</Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-full">
-              {/*
-                Place `resumeudayrajvadeghar.pdf` inside the project's `public/` folder.
-                The file will then be available at `/resumeudayrajvadeghar.pdf`.
-                The `download` attribute forces the browser to download the file.
-              */}
-              <a href="/resumeudayrajvadeghar.pdf" download target="_blank" rel="noopener noreferrer">
-                <Download className="mr-2 h-4 w-4" /> Download Resume
-              </a>
             </Button>
           </div>
           <div className="flex gap-4 mt-6">

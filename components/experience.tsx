@@ -12,8 +12,8 @@ export default function Experience() {
       relative: "Current",
       location: "On-site",
       achievements: [
-        "Working as a Software Development Engineer at Amazon across a range of AWS services.",
-        "Building with Java and Smithy, and working on Apache Druid infrastructure, pipelines, and deployments.",
+        "Software Development Engineer at Amazon, building across frontend and backend on AWS.",
+        "Working in Java, Python, TypeScript, and Smithy, including Apache Druid infrastructure, ingestion pipelines, and deployments.",
       ],
     },
     {

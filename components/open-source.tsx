@@ -12,17 +12,17 @@ export default function Achievements() {
       link: "",
     },
     {
-      title: "LeetCode Knight - Top 5%",
+      title: "LeetCode Guardian",
       org: "LeetCode",
       description:
-        "Consistently rank in the top 5% of problem solvers on LeetCode (Knight).",
+        "Reached Guardian on LeetCode, the rank above Knight, through contest consistency and a long stretch of problem solving.",
       link: "https://leetcode.com/u/_UdayRaj_/",
     },
     {
-      title: "Codeforces - Specialist",
+      title: "Codeforces Specialist",
       org: "Codeforces",
       description:
-        "Achieved the   Specialist rating on Codeforces through regular participation in contests.",
+        "Competing at Specialist on Codeforces, earned by showing up for rounds and climbing the rating ladder.",
       link: "https://codeforces.com/profile/uday",
     },
     {
